@@ -5,7 +5,7 @@ function MultipleChoiceQuestion({
 }) {
   return (
     <fieldset className="question">
-      <legend>{question.question}</legend>
+      <legend className="question legend">{question.question}</legend>
 
       <p className="metadata">
         {question.category} | {question.difficulty}

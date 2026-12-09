@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 
+// This custom hook manages the state and logic for a questionnaire, including fetching questions, tracking answers, and calculating scores.
 export function useQuestionnaire(api) {
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState({});
@@ -39,6 +40,7 @@ export function useQuestionnaire(api) {
     };
   }, [api]);
 
+  // Updates the answer for a specific question in the answers state
   function updateAnswer(questionId, value) {
     setAnswers((previous) => ({
       ...previous,
@@ -64,6 +66,7 @@ export function useQuestionnaire(api) {
     }
   }
 
+  // Calculates the score based on the user's answers and marks the questionnaire as submitted.
   function submitAnswers() {
     const calculatedScore = questions.reduce(
       (total, question) => {

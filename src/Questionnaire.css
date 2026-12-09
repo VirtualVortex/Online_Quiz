@@ -13,6 +13,8 @@
 }
 
 .question {
+  display: flex;
+  flex-direction: column;
   padding: 25px;
   background: white;
   border: 1px solid #ddd;
@@ -20,6 +22,10 @@
 }
 
 .question legend {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 25px;
+  margin-bottom: 12px;
   font-size: 20px;
   font-weight: bold;
 }
