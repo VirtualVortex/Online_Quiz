@@ -6,11 +6,28 @@ const API_URL =
   "https://opentdb.com/api.php?amount=10";
 
 export class QuestionnaireApi extends IQuestionnaireApi {
-  async getQuestions() {
+  getQuestions() {
+    if (!this.questionsPromise) {
+      this.questionsPromise = this.fetchQuestions().catch((error) => {
+        this.questionsPromise = null;
+        throw error;
+      });
+    }
+
+    return this.questionsPromise;
+  }
+
+  async fetchQuestions() {
     const response = await fetch(API_URL);
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch questions");
+    if (response.ok == false) {
+      if (response.status === 429) {
+        throw new Error(
+          "Open Trivia DB rate limit reached. Wait a few seconds, then try again."
+        );
+      }
+
+      throw new Error(`Response status: ${response.status}`);
     }
 
     const data = await response.json();
