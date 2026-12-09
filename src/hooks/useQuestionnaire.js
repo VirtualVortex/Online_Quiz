@@ -1,9 +1,11 @@
-
 import { useState, useEffect } from "react";
 
 export function useQuestionnaire(api) {
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState({});
+  const [currentQuestionIndex, setCurrentQuestionIndex] =
+    useState(0);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [submitted, setSubmitted] = useState(false);
@@ -44,6 +46,24 @@ export function useQuestionnaire(api) {
     }));
   }
 
+  function goToNextQuestion() {
+    setCurrentQuestionIndex((index) =>
+      Math.min(index + 1, questions.length - 1)
+    );
+  }
+
+  function goToPreviousQuestion() {
+    setCurrentQuestionIndex((index) =>
+      Math.max(index - 1, 0)
+    );
+  }
+
+  function goToQuestion(index) {
+    if (index >= 0 && index < questions.length) {
+      setCurrentQuestionIndex(index);
+    }
+  }
+
   function submitAnswers() {
     const calculatedScore = questions.reduce(
       (total, question) => {
@@ -62,11 +82,16 @@ export function useQuestionnaire(api) {
   return {
     questions,
     answers,
+    currentQuestionIndex,
     loading,
     error,
     submitted,
     score,
+
     updateAnswer,
+    goToNextQuestion,
+    goToPreviousQuestion,
+    goToQuestion,
     submitAnswers
   };
 }

@@ -1,5 +1,6 @@
-
 import QuestionRenderer from "./QuestionRenderer";
+import QuizNavigation from "./QuizNavigation";
+import ProgressBar from "./ProgressBar";
 import QuizResults from "./QuizResults";
 
 import { useQuestionnaire }
@@ -9,11 +10,15 @@ function Questionnaire({ api }) {
   const {
     questions,
     answers,
+    currentQuestionIndex,
     loading,
     error,
     submitted,
     score,
     updateAnswer,
+    goToNextQuestion,
+    goToPreviousQuestion,
+    goToQuestion,
     submitAnswers
   } = useQuestionnaire(api);
 
@@ -25,6 +30,10 @@ function Questionnaire({ api }) {
     return <p role="alert">Error: {error}</p>;
   }
 
+  if (questions.length === 0) {
+    return <p>No questions available.</p>;
+  }
+
   if (submitted) {
     return (
       <QuizResults
@@ -34,35 +43,39 @@ function Questionnaire({ api }) {
     );
   }
 
+  const currentQuestion =
+    questions[currentQuestionIndex];
+
   return (
     <div className="questionnaire">
       <h1>Online Trivia Quiz</h1>
 
-      <p>
-        Answer all {questions.length} questions.
-      </p>
+      <ProgressBar
+        currentQuestionIndex={currentQuestionIndex}
+        totalQuestions={questions.length}
+      />
 
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          submitAnswers();
-        }}
-      >
-        {questions.map((question) => (
-          <QuestionRenderer
-            key={question.id}
-            question={question}
-            value={answers[question.id] ?? ""}
-            onChange={(value) =>
-              updateAnswer(question.id, value)
-            }
-          />
-        ))}
+      <div className="question-container">
+        <QuestionRenderer
+          question={currentQuestion}
+          value={answers[currentQuestion.id] ?? ""}
+          onChange={(value) =>
+            updateAnswer(currentQuestion.id, value)
+          }
+        />
+      </div>
 
-        <button type="submit">
-          Submit Quiz
-        </button>
-      </form>
+      <QuizNavigation
+        currentQuestionIndex={currentQuestionIndex}
+        totalQuestions={questions.length}
+        onPrevious={goToPreviousQuestion}
+        onNext={goToNextQuestion}
+        onGoToQuestion={goToQuestion}
+        isAnswered={(index) =>
+          answers[questions[index].id] !== undefined
+        }
+        onSubmit={submitAnswers}
+      />
     </div>
   );
 }

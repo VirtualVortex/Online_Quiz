@@ -1,4 +1,3 @@
-
 function QuizResults({ score, total }) {
   const percentage = Math.round(
     (score / total) * 100

@@ -1,4 +1,3 @@
-
 function MultipleChoiceQuestion({
   question,
   value,

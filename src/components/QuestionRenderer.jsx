@@ -1,4 +1,3 @@
-
 import MultipleChoiceQuestion
   from "./MultipleChoiceQuestion";
 
