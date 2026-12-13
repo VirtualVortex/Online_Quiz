@@ -1,19 +1,28 @@
-# React + Vite
+## Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is my geography online quiz consisting of 10 multi-choice questions from the Open Trivia DataBase. This README covers all essential areas about the quiz and its development.
 
-Currently, two official plugins are available:
+## Introduction
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This geography quiz game will allow Star Wars fans to test their knowledge and maybe even learn something new. It's also great for people less well versed in geography to see how they do even though it's not their main subject. Visitors to this website can quickly and easily start the game and since the questions randomly sorted, it will provide a different expeince each time while ensuring subject knoweldge is strong.
 
-## React Compiler
+## Features
+This is a Single Page Application (SPA) meaning everything is rendered on a single page to save performance.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- It has an ontro page
+- Question navigation consisting of a previous and next button to move between questions as well a index navigation button in case the user wishes to come back to a question they will answer later
+- Each page has a multi-choice question consisintg of 4 options, a title showing the question and a header showing the difficulty of the question
+- Before starting their is an introduction page overviewing what to do and how the questionnaire is laid out
+- At the end of the questionnaire the use can see their results on how well they did
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Technology Used
 
-## Expanding the ESLint configuration
+- React
+- HTML
+- JavaScript
+- CSS
+- VScode
+- Git
+- GitHub
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Credits
