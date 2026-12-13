@@ -2,7 +2,7 @@ import { IQuestionnaireApi } from "./IQuestionnaireApi";
 import { decode } from "he";
 
 const API_URL =
-  "https://opentdb.com/api.php?amount=10";
+  "https://opentdb.com/api.php?amount=10&category=22&type=multiple";
 
 // This class implements the IQuestionnaireApi interface and provides methods to fetch quiz questions from the API.
 export class QuestionnaireApi extends IQuestionnaireApi {
