@@ -1,7 +1,9 @@
+
 import QuestionRenderer from "./QuestionRenderer";
 import QuizNavigation from "./QuizNavigation";
 import ProgressBar from "./ProgressBar";
 import QuizResults from "./QuizResults";
+import QuizIntroduction from "./QuizIntroduction";
 
 import { useQuestionnaire }
   from "../hooks/useQuestionnaire";
@@ -15,6 +17,9 @@ function Questionnaire({ api }) {
     error,
     submitted,
     score,
+    started,
+
+    startQuiz,
     updateAnswer,
     goToNextQuestion,
     goToPreviousQuestion,
@@ -34,6 +39,7 @@ function Questionnaire({ api }) {
     return <p>No questions available.</p>;
   }
 
+  // Results page
   if (submitted) {
     return (
       <QuizResults
@@ -43,6 +49,17 @@ function Questionnaire({ api }) {
     );
   }
 
+  // Introduction page
+  if (!started) {
+    return (
+      <QuizIntroduction
+        totalQuestions={questions.length}
+        onStart={startQuiz}
+      />
+    );
+  }
+
+  // Active quiz
   const currentQuestion =
     questions[currentQuestionIndex];
 

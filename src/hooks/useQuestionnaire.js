@@ -11,6 +11,7 @@ export function useQuestionnaire(api) {
   const [error, setError] = useState(null);
   const [submitted, setSubmitted] = useState(false);
   const [score, setScore] = useState(0);
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -48,6 +49,10 @@ export function useQuestionnaire(api) {
     }));
   }
 
+  function startQuiz() {
+  setStarted(true);
+  }
+  
   function goToNextQuestion() {
     setCurrentQuestionIndex((index) =>
       Math.min(index + 1, questions.length - 1)
@@ -90,7 +95,9 @@ export function useQuestionnaire(api) {
     error,
     submitted,
     score,
+    started,
 
+    startQuiz,
     updateAnswer,
     goToNextQuestion,
     goToPreviousQuestion,
