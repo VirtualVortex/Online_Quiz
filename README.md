@@ -4,16 +4,18 @@ This is my geography online quiz consisting of 10 multi-choice questions from th
 
 ## Introduction
 
-This geography quiz game will allow Star Wars fans to test their knowledge and maybe even learn something new. It's also great for people less well versed in geography to see how they do even though it's not their main subject. Visitors to this website can quickly and easily start the game and since the questions randomly sorted, it will provide a different expeince each time while ensuring subject knoweldge is strong.
+This geography quiz game will allow people with geography interests to test their knowledge and maybe even learn something new. It's also great for people less well versed in geography to see how they do even though it's not their main subject. Visitors to this website can quickly and easily start the game and since the questions randomly sorted, it will provide a different expeince each time while ensuring subject knoweldge is strong.
 
 ## Features
 This is a Single Page Application (SPA) meaning everything is rendered on a single page to save performance.
 
-- It has an ontro page
+- Before starting their is an introduction page overviewing what to do and how the questionnaire is laid out
+  <img width="645" height="587" alt="Intro page" src="https://github.com/user-attachments/assets/909f9564-5e43-4c8e-95d4-38b5abec7832" />
 - Question navigation consisting of a previous and next button to move between questions as well a index navigation button in case the user wishes to come back to a question they will answer later
 - Each page has a multi-choice question consisintg of 4 options, a title showing the question and a header showing the difficulty of the question
-- Before starting their is an introduction page overviewing what to do and how the questionnaire is laid out
-- At the end of the questionnaire the use can see their results on how well they did
+  <img width="524" height="518" alt="Example of submit button" src="https://github.com/user-attachments/assets/cb863dfb-1342-4ddd-b74b-fba08514d8c2" />
+- At the end of the questionnaire the use can see their results on how well they did as well as the correct answers if needs be
+  <img width="842" height="467" alt="Quiz results" src="https://github.com/user-attachments/assets/b110de44-0f07-4075-a301-e07ed73550c5" />
 
 ## Technology Used
 
