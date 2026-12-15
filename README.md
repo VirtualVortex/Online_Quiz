@@ -17,6 +17,16 @@ This is a Single Page Application (SPA) meaning everything is rendered on a sing
 - At the end of the questionnaire the use can see their results on how well they did as well as the correct answers if needs be
   <img width="842" height="467" alt="Quiz results" src="https://github.com/user-attachments/assets/b110de44-0f07-4075-a301-e07ed73550c5" />
 
+## Validation
+
+A lighthouse analysis was run to measure the performance of the app and while changes were made to improve performance 55% was reached when inspecting.
+
+<img width="413" height="389" alt="Performance and accessibility before changes" src="https://github.com/user-attachments/assets/8d9713b4-730a-4169-bebb-889ef1d20196" />
+
+
+Additionally, unit tests were performaned to ensure the functionality works as intended without issues.
+<img width="431" height="152" alt="UnitTestValidation" src="https://github.com/user-attachments/assets/13f3d01e-156c-4db2-8c1d-604e93346ebd" />
+
 ## Technology Used
 
 - React
