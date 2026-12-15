@@ -1,12 +1,13 @@
 
-import QuestionRenderer from "./QuestionRenderer";
-import QuizNavigation from "./QuizNavigation";
-import ProgressBar from "./ProgressBar";
-import QuizResults from "./QuizResults";
+import { lazy, Suspense } from "react";
+
 import QuizIntroduction from "./QuizIntroduction";
 
 import { useQuestionnaire }
   from "../hooks/useQuestionnaire";
+
+const ActiveQuiz = lazy(() => import("./ActiveQuiz"));
+const QuizResults = lazy(() => import("./QuizResults"));
 
 function Questionnaire({ api }) {
   const {
@@ -42,10 +43,12 @@ function Questionnaire({ api }) {
   // Results page
   if (submitted) {
     return (
-      <QuizResults
-        score={score}
-        total={questions.length}
-      />
+      <Suspense fallback={<p>Loading results...</p>}>
+        <QuizResults
+          score={score}
+          total={questions.length}
+        />
+      </Suspense>
     );
   }
 
@@ -59,41 +62,19 @@ function Questionnaire({ api }) {
     );
   }
 
-  // Active quiz
-  const currentQuestion =
-    questions[currentQuestionIndex];
-
   return (
-    <div className="questionnaire">
-      <h1>Online Trivia Quiz</h1>
-
-      <ProgressBar
+    <Suspense fallback={<p>Loading quiz...</p>}>
+      <ActiveQuiz
+        questions={questions}
+        answers={answers}
         currentQuestionIndex={currentQuestionIndex}
-        totalQuestions={questions.length}
-      />
-
-      <div className="question-container">
-        <QuestionRenderer
-          question={currentQuestion}
-          value={answers[currentQuestion.id] ?? ""}
-          onChange={(value) =>
-            updateAnswer(currentQuestion.id, value)
-          }
-        />
-      </div>
-
-      <QuizNavigation
-        currentQuestionIndex={currentQuestionIndex}
-        totalQuestions={questions.length}
+        onAnswer={updateAnswer}
         onPrevious={goToPreviousQuestion}
         onNext={goToNextQuestion}
         onGoToQuestion={goToQuestion}
-        isAnswered={(index) =>
-          answers[questions[index].id] !== undefined
-        }
         onSubmit={submitAnswers}
       />
-    </div>
+    </Suspense>
   );
 }
 
