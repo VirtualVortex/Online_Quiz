@@ -18,6 +18,7 @@ This is a Single Page Application (SPA) meaning everything is rendered on a sing
 ## Technology Used
 
 - React
+- Vite
 - HTML
 - JavaScript
 - CSS
@@ -26,3 +27,4 @@ This is a Single Page Application (SPA) meaning everything is rendered on a sing
 - GitHub
 
 ## Credits
+Developed by me and inspired by the CoolMaths
