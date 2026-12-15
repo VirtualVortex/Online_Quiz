@@ -47,6 +47,8 @@ function Questionnaire({ api }) {
         <QuizResults
           score={score}
           total={questions.length}
+          questions={questions}
+          answers={answers}
         />
       </Suspense>
     );

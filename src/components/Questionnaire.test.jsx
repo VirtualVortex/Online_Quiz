@@ -98,5 +98,28 @@ describe("Questionnaire", () => {
     ).toBeTruthy();
     expect(screen.getByText("Your score: 1 / 1")).toBeTruthy();
     expect(screen.getByText("You achieved 100%")).toBeTruthy();
+    expect(screen.getByText("Your answer: Earth")).toBeTruthy();
+    expect(screen.queryByText("Correct answer: Earth")).toBeNull();
+  });
+
+  it("shows the chosen and correct answers for an incorrect response", async () => {
+    const api = {
+      getQuestions: vi.fn().mockResolvedValue(questions)
+    };
+
+    render(<Questionnaire api={api} />);
+
+    fireEvent.click(await screen.findByRole("button", { name: "Start Quiz" }));
+    fireEvent.click(await screen.findByRole("radio", { name: "Mars" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Submit Quiz" })
+    );
+
+    expect(
+      await screen.findByRole("heading", { name: "Quiz Completed!" })
+    ).toBeTruthy();
+    expect(screen.getByText("Your score: 0 / 1")).toBeTruthy();
+    expect(screen.getByText("Your answer: Mars")).toBeTruthy();
+    expect(screen.getByText("Correct answer: Earth")).toBeTruthy();
   });
 });

@@ -1,4 +1,4 @@
-function QuizResults({ score, total }) {
+function QuizResults({ score, total, questions, answers }) {
   const percentage = Math.round(
     (score / total) * 100
   );
@@ -18,6 +18,24 @@ function QuizResults({ score, total }) {
       ) : (
         <p>Keep practising!</p>
       )}
+
+      <h2>Answer review</h2>
+      <ol className="answer-review">
+        {questions.map((question) => {
+          const chosenAnswer = answers[question.id];
+          const isCorrect = chosenAnswer === question.correctAnswer;
+
+          return (
+            <li key={question.id}>
+              <h3>{question.question}</h3>
+              <p>Your answer: {chosenAnswer ?? "Not answered"}</p>
+              {!isCorrect && (
+                <p>Correct answer: {question.correctAnswer}</p>
+              )}
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }

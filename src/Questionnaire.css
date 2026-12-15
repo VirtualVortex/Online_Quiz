@@ -192,6 +192,28 @@ button:disabled {
   background: #218838;
 }
 
+.answer-review {
+  padding-left: 30px;
+  text-align: left;
+}
+
+.answer-review li {
+  margin: 12px 0;
+  padding: 16px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.answer-review h3 {
+  margin: 0 0 8px;
+}
+
+.answer-review p + p {
+  margin-top: 4px;
+}
+
 @media (max-width: 600px) {
   .questionnaire {
     margin: 16px auto;
