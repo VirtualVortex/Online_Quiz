@@ -25,7 +25,8 @@ A lighthouse analysis was run to measure the performance of the app and while ch
 
 
 Additionally, unit tests were performaned to ensure the functionality works as intended without issues.
-<img width="431" height="152" alt="UnitTestValidation" src="https://github.com/user-attachments/assets/13f3d01e-156c-4db2-8c1d-604e93346ebd" />
+<img width="415" height="77" alt="UnitTestValidation" src="https://github.com/user-attachments/assets/939d51d0-f6fd-4f66-a76a-d8df96724088" />
+<img width="133" height="337" alt="Example of unit test files" src="https://github.com/user-attachments/assets/0f62c6c1-e53d-404a-a002-4bed25cf7d02" />
 
 ## Technology Used
 
