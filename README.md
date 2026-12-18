@@ -51,4 +51,4 @@ Developed by me and inspired by the CoolMaths
 
 My website was deployed [here](https://virtualvortex.github.io/Online_Quiz/) using GitHub Actions
 
-This was done using help from this [tutorial](https://vite.dev/guide/static-deploy.html#github-pages) 
+This was done with help from this [tutorial](https://vite.dev/guide/static-deploy.html#github-pages) 
