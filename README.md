@@ -48,5 +48,7 @@ Additionally, unit tests were performaned to ensure the functionality works as i
 
 ## Credits
 Developed by me and inspired by the CoolMaths
-My website was depolyed [here](https://virtualvortex.github.io/Online_Quiz/)
+
+My website was deployed [here](https://virtualvortex.github.io/Online_Quiz/)
+
 Using this [tutorial](https://vite.dev/guide/static-deploy.html#github-pages) on how to set it
