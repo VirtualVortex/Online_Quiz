@@ -54,22 +54,24 @@ function QuizNavigation({
         )}
       </div>
 
-      {isLastQuestion && allAnswered ? (
-        <button
-          type="button"
-          onClick={onSubmit}
-          className="submit-button"
-        >
-          Submit Quiz
-        </button>
-      ) : !isLastQuestion ? (
-        <button
-          type="button"
-          onClick={onNext}
-        >
-          Next
-        </button>
-      ) : null}
+      <div className="navigation-action">
+        {isLastQuestion && allAnswered ? (
+          <button
+            type="button"
+            onClick={onSubmit}
+            className="submit-button"
+          >
+            Submit Quiz
+          </button>
+        ) : !isLastQuestion ? (
+          <button
+            type="button"
+            onClick={onNext}
+          >
+            Next
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }
