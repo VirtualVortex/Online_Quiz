@@ -28,12 +28,16 @@ This is a Single Page Application (SPA) meaning everything is rendered on a sing
 
 A lighthouse analysis was run to measure the performance of the app and while changes were made to improve performance 55% was reached when inspecting.
 
-<img width="413" height="389" alt="Performance and accessibility before changes" src="https://github.com/user-attachments/assets/8d9713b4-730a-4169-bebb-889ef1d20196" />
-
-
 Additionally, unit tests were performaned to ensure the functionality works as intended without issues.
-<img width="415" height="77" alt="UnitTestValidation" src="https://github.com/user-attachments/assets/939d51d0-f6fd-4f66-a76a-d8df96724088" />
-<img width="133" height="337" alt="Example of unit test files" src="https://github.com/user-attachments/assets/0f62c6c1-e53d-404a-a002-4bed25cf7d02" />
+
+<details>
+  <summary>
+  Screenshots
+  </summary>
+    <img width="413" height="389" alt="Performance and accessibility before changes" src="https://github.com/user-attachments/assets/8d9713b4-730a-4169-bebb-889ef1d20196" />
+    <img width="415" height="77" alt="UnitTestValidation" src="https://github.com/user-attachments/assets/939d51d0-f6fd-4f66-a76a-d8df96724088" />
+    <img width="133" height="337" alt="Example of unit test files" src="https://github.com/user-attachments/assets/0f62c6c1-e53d-404a-a002-4bed25cf7d02" />
+</details>
 
 ## Technology Used
 
