@@ -9,7 +9,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import Questionnaire from "./Questionnaire";
+import Questionnaire from "../../components/Questionnaire";
 
 const questions = [
   {

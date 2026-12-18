@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { QuestionnaireApi } from "./QuestionnaireApi";
+import { QuestionnaireApi } from "../../services/QuestionnaireApi";
 
 const apiUrl =
   "https://opentdb.com/api.php?amount=10&category=22&type=multiple";

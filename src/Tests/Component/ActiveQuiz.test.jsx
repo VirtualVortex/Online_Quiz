@@ -8,7 +8,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import ActiveQuiz from "./ActiveQuiz";
+import ActiveQuiz from "../../components/ActiveQuiz";
 
 const questions = [
   {
