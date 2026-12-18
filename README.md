@@ -10,12 +10,19 @@ This geography quiz game will allow people with geography interests to test thei
 This is a Single Page Application (SPA) meaning everything is rendered on a single page to save performance.
 
 - Before starting their is an introduction page overviewing what to do and how the questionnaire is laid out
-  <img width="645" height="587" alt="Intro page" src="https://github.com/user-attachments/assets/909f9564-5e43-4c8e-95d4-38b5abec7832" />
 - Question navigation consisting of a previous and next button to move between questions as well a index navigation button in case the user wishes to come back to a question they will answer later
 - Each page has a multi-choice question consisintg of 4 options, a title showing the question and a header showing the difficulty of the question
-  <img width="524" height="518" alt="Example of submit button" src="https://github.com/user-attachments/assets/cb863dfb-1342-4ddd-b74b-fba08514d8c2" />
 - At the end of the questionnaire the use can see their results on how well they did as well as the correct answers if needs be
-  <img width="842" height="467" alt="Quiz results" src="https://github.com/user-attachments/assets/b110de44-0f07-4075-a301-e07ed73550c5" />
+  
+
+<details>
+  <summary>
+  Screenshots
+  </summary>
+  <img width="645" height="587" alt="Intro page" src="https://github.com/user-attachments/assets/909f9564-5e43-4c8e-95d4-38b5abec7832" />
+    <img width="524" height="518" alt="Example of submit button" src="https://github.com/user-attachments/assets/cb863dfb-1342-4ddd-b74b-fba08514d8c2" />
+    <img width="842" height="467" alt="Quiz results" src="https://github.com/user-attachments/assets/b110de44-0f07-4075-a301-e07ed73550c5" />
+</details>
 
 ## Validation
 

@@ -94,8 +94,20 @@ describe("ActiveQuiz", () => {
     expect(props.onGoToQuestion).toHaveBeenCalledWith(1);
   });
 
-  it("shows submission on the last question and calls the submit handler", () => {
+  it("hides submission on the last question until every question is answered", () => {
     const props = createProps({ currentQuestionIndex: 1 });
+    render(<ActiveQuiz {...props} />);
+
+    expect(screen.getByRole("button", { name: "Previous" }).disabled).toBe(false);
+    expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Submit Quiz" })).toBeNull();
+  });
+
+  it("shows submission on the last question when every question is answered", () => {
+    const props = createProps({
+      answers: { 1: "Paris", 2: "Rome" },
+      currentQuestionIndex: 1
+    });
     render(<ActiveQuiz {...props} />);
 
     expect(screen.getByRole("button", { name: "Previous" }).disabled).toBe(false);

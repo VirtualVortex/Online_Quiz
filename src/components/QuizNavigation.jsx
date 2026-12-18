@@ -5,6 +5,7 @@ function QuizNavigation({
   onNext,
   onGoToQuestion,
   isAnswered,
+  allAnswered,
   onSubmit
 }) {
   const isFirstQuestion =
@@ -53,7 +54,7 @@ function QuizNavigation({
         )}
       </div>
 
-      {isLastQuestion ? (
+      {isLastQuestion && allAnswered ? (
         <button
           type="button"
           onClick={onSubmit}
@@ -61,14 +62,14 @@ function QuizNavigation({
         >
           Submit Quiz
         </button>
-      ) : (
+      ) : !isLastQuestion ? (
         <button
           type="button"
           onClick={onNext}
         >
           Next
         </button>
-      )}
+      ) : null}
     </div>
   );
 }

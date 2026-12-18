@@ -13,6 +13,9 @@ function ActiveQuiz({
   onSubmit
 }) {
   const currentQuestion = questions[currentQuestionIndex];
+  const allAnswered = questions.every(
+    (question) => answers[question.id] !== undefined
+  );
 
   return (
     <div className="questionnaire">
@@ -42,6 +45,7 @@ function ActiveQuiz({
         isAnswered={(index) =>
           answers[questions[index].id] !== undefined
         }
+        allAnswered={allAnswered}
         onSubmit={onSubmit}
       />
     </div>

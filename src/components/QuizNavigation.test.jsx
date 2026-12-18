@@ -20,6 +20,7 @@ function createProps(overrides = {}) {
     onNext: vi.fn(),
     onGoToQuestion: vi.fn(),
     isAnswered: vi.fn((index) => index === 1),
+    allAnswered: true,
     onSubmit: vi.fn(),
     ...overrides
   };
@@ -79,5 +80,15 @@ describe("QuizNavigation", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit Quiz" }));
 
     expect(props.onSubmit).toHaveBeenCalledOnce();
+  });
+
+  it("hides Submit Quiz on the last question when answers are incomplete", () => {
+    const props = createProps({
+      currentQuestionIndex: 2,
+      allAnswered: false
+    });
+    render(<QuizNavigation {...props} />);
+
+    expect(screen.queryByRole("button", { name: "Submit Quiz" })).toBeNull();
   });
 });
